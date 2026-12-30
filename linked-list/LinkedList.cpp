@@ -46,3 +46,20 @@ void LinkedList::insertBack(int value){
     current->next = n;
     n->next = NULL;
 }
+
+int LinkedList::size() const{
+    return count;
+}
+bool LinkedList::isEmpty() const{
+    return (head==NULL)?true:false;
+    }
+bool LinkedList::contains(int value) const{
+Node* current = head;
+while(current != NULL)
+{
+    if(current->data == value)
+    return true;
+current = current->next;
+}
+return false;
+}

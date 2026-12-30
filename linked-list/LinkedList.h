@@ -10,9 +10,9 @@ public:
     void insertFront(int value);
     void insertBack(int value);
     void print() const;
-    //int size() const;
-    //bool isEmpty() const;
-    //bool contains(int value) const;
+    int size() const;
+    bool isEmpty() const;
+    bool contains(int value) const;
 
 private:
     struct Node {
