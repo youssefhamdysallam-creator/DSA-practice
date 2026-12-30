@@ -129,3 +129,26 @@ void LinkedList::removeValue(int value){
        }
     }
 }
+
+bool LinkedList::insertAt(int index, int value){
+    if(index > count || index < 0)
+    {
+        return false;
+    }
+    if(index == 0)
+    {
+        insertFront(value);
+        return true;
+    }
+    Node* n = new Node;
+    n->data = value;
+    Node* p = head;
+    for(int i=0; i<index-1; i++)
+    {
+        p = p-> next;
+    }
+    n->next = p->next;
+    p->next = n;
+    count++;
+    return true;
+}

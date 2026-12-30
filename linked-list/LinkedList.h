@@ -9,6 +9,7 @@ public:
 
     void insertFront(int value);
     void insertBack(int value);
+    bool insertAt(int index, int value);
     void removeFront();
     void removeBack();
     void removeValue(int value);
