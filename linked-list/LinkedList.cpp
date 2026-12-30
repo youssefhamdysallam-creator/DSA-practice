@@ -27,3 +27,22 @@ void LinkedList::print() const {
     }
     cout<<"\n";
 }
+
+void LinkedList::insertBack(int value){
+    Node * n = new Node;
+    count++;
+    n->data = value;
+    if(head == NULL)
+    {
+        n->next = NULL;
+        head = n;
+        return;
+    }
+    Node* current = head;
+    while(current->next != NULL)
+    {
+        current = current->next;
+    }
+    current->next = n;
+    n->next = NULL;
+}

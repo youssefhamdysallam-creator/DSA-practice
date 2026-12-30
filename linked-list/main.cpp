@@ -11,4 +11,8 @@ int main()
     List.print();
     List.insertFront(3);
     List.print();
+    List.insertBack(7);
+    List.print();
+    List.insertBack(7);
+    List.print();
 }

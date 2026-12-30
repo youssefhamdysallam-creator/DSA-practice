@@ -8,7 +8,7 @@ public:
     LinkedList& operator=(const LinkedList&) = delete;
 
     void insertFront(int value);
-    //void insertBack(int value);
+    void insertBack(int value);
     void print() const;
     //int size() const;
     //bool isEmpty() const;
