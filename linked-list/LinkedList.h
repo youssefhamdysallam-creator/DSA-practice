@@ -1,0 +1,24 @@
+#pragma once
+
+class LinkedList {
+public:
+    LinkedList() = default;
+    //~LinkedList();
+    LinkedList(const LinkedList&) = delete;             // until Level 4
+    LinkedList& operator=(const LinkedList&) = delete;
+
+    void insertFront(int value);
+    //void insertBack(int value);
+    void print() const;
+    //int size() const;
+    //bool isEmpty() const;
+    //bool contains(int value) const;
+
+private:
+    struct Node {
+        int data;
+        Node* next;
+    };
+    Node* head = nullptr;
+    int count = 0;
+};

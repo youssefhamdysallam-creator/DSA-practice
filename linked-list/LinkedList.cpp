@@ -1,0 +1,29 @@
+#include "LinkedList.h"
+#include <iostream>
+using namespace std;
+
+void LinkedList::insertFront(int value) {
+    Node* n = new Node;
+    n->data = value;
+    count++;
+    n->next = head;
+    head = n;
+
+}
+
+void LinkedList::print() const {
+    if(head == NULL)
+    {cout<<"The Linked List is empty!!\n";
+     return;
+    }
+    Node* current = head;
+    while (current != NULL)
+    {
+        if(current-> next != NULL)
+        cout<< current->data << "->";
+        else
+        cout<< current->data;
+    current = current->next;
+    }
+    cout<<"\n";
+}
