@@ -75,3 +75,57 @@ LinkedList::~LinkedList() {
         n = head;
     }
 }
+
+void LinkedList::removeFront(){
+    if(head == NULL) return;
+    Node* n = head;
+    head = head -> next;
+    delete n;
+    count--;
+}
+void LinkedList::removeBack(){
+    if(head == NULL) return;
+    Node* n = head;
+    Node* prev = NULL;
+    if(n->next == NULL)
+    {
+        delete n;
+        head = NULL;
+        count--;
+        return;
+    }
+    while(n->next != NULL)
+    {
+        prev = n;
+        n = n->next;
+    }
+    delete n;
+    prev->next = NULL;
+    count--;
+}
+void LinkedList::removeValue(int value){
+    if(head == NULL) return;
+    Node* n = head;
+    Node* prev = NULL;
+    while(head != NULL && head->data == value)
+    {
+       head = head->next;
+       delete n;
+       n = head;
+       count--;
+    }
+    while(n != NULL)
+    {
+       if(n->data != value)
+       {
+        prev = n;
+        n = n->next;
+       }
+       else{
+        n = n->next;
+        delete prev->next;
+        prev->next = n;
+        count--;
+       }
+    }
+}

@@ -9,6 +9,9 @@ public:
 
     void insertFront(int value);
     void insertBack(int value);
+    void removeFront();
+    void removeBack();
+    void removeValue(int value);
     void print() const;
     int size() const;
     bool isEmpty() const;
