@@ -3,7 +3,7 @@
 class LinkedList {
 public:
     LinkedList() = default;
-    //~LinkedList();
+    ~LinkedList();
     LinkedList(const LinkedList&) = delete;             // until Level 4
     LinkedList& operator=(const LinkedList&) = delete;
 
