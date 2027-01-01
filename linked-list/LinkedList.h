@@ -18,6 +18,9 @@ public:
     bool isEmpty() const;
     bool contains(int value) const;
     void clear();
+    bool removeAt(int index);
+    bool get(int index, int& out) const;
+    void reverse();
 
 private:
     struct Node {

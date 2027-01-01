@@ -158,3 +158,42 @@ void LinkedList::clear(){
   }
   count = 0;
 }
+
+bool LinkedList::removeAt(int index){
+    if(index < 0 || index >= count) return false;
+    if(index == 0){
+    removeFront();    
+    return true;
+}
+    Node* p = head;
+    for(int i=0; i<index-1; i++){
+       p = p->next;
+    }
+    Node* q = p->next;
+    p->next = q->next;
+    delete q;
+    count--;
+    return true;
+}
+bool LinkedList::get(int index, int& out) const{
+   if(index < 0 || index >= count) return false;
+   Node* p = head;
+   for(int i=0; i<index; i++){
+    p = p->next;
+   }
+   out = p->data;
+   return true;
+}
+
+void LinkedList::reverse(){
+    if(count <= 1) return;
+    Node* p = head;
+    Node* prev = NULL;
+    while(head != NULL){
+        p = head->next;
+        head->next = prev;
+        prev = head;
+        head = p;   
+    }
+    head = prev;
+}
