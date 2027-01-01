@@ -1,0 +1,6 @@
+<RCC>
+    <qresource prefix="/new/prefix1">
+        <file>icons/Insert-Front Linked List Diagram.png</file>
+        <file>icons/Linked List Tail Insertion Diagram.png</file>
+    </qresource>
+</RCC>

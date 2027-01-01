@@ -21,10 +21,28 @@ public:
 private slots:
     void on_pushButtonCreate_clicked();
 
+    void on_actionBack_triggered();
+
+    void on_nextButton_clicked();
+
+    void on_actionFront_triggered();
+
+    void on_backButton_clicked();
+
 private:
     Ui::MainWindow *ui;
     LinkedList list;                     // new: the list the window shows
     QGraphicsScene *scene;
     void draw();
+    struct Step { int line; QString text; int current; int node; };
+    QVector<Step> steps;
+    int stepIndex = 0;
+    int newValue = 0;
+    int oldSize = 0;
+    void startInsertBack(int value);
+    void showStep();
+    void showExplanation(bool visible);
+    bool insertingFront = false;
+    void startInsertFront(int value);
 };
 #endif // MAINWINDOW_H

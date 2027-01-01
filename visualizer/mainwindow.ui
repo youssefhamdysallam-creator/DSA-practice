@@ -82,6 +82,9 @@
          </rect>
         </property>
         <property name="text">
+         <string/>
+        </property>
+        <property name="placeholderText">
          <string>e.g. 3 5 12 1 2</string>
         </property>
        </widget>
@@ -101,8 +104,32 @@
       </widget>
       <widget class="QWidget" name="LinkedListpage">
        <layout class="QGridLayout" name="gridLayout">
-        <item row="0" column="0">
+        <item row="2" column="0">
+         <widget class="QLabel" name="explanationLabel">
+          <property name="text">
+           <string>TextLabel</string>
+          </property>
+         </widget>
+        </item>
+        <item row="5" column="0">
          <widget class="QGraphicsView" name="graphicsViewList"/>
+        </item>
+        <item row="0" column="0">
+         <widget class="QListWidget" name="codeList"/>
+        </item>
+        <item row="3" column="0">
+         <widget class="QPushButton" name="nextButton">
+          <property name="text">
+           <string>Next</string>
+          </property>
+         </widget>
+        </item>
+        <item row="4" column="0">
+         <widget class="QPushButton" name="backButton">
+          <property name="text">
+           <string>Back</string>
+          </property>
+         </widget>
         </item>
        </layout>
       </widget>
@@ -119,8 +146,47 @@
      <height>26</height>
     </rect>
    </property>
+   <widget class="QMenu" name="menuInsert">
+    <property name="title">
+     <string>Insert</string>
+    </property>
+    <addaction name="actionFront"/>
+    <addaction name="actionBack"/>
+   </widget>
+   <addaction name="menuInsert"/>
   </widget>
   <widget class="QStatusBar" name="statusbar"/>
+  <widget class="QToolBar" name="toolBar">
+   <property name="windowTitle">
+    <string>toolBar</string>
+   </property>
+   <attribute name="toolBarArea">
+    <enum>TopToolBarArea</enum>
+   </attribute>
+   <attribute name="toolBarBreak">
+    <bool>false</bool>
+   </attribute>
+   <addaction name="actionFront"/>
+   <addaction name="actionBack"/>
+  </widget>
+  <action name="actionFront">
+   <property name="icon">
+    <iconset>
+     <normaloff>icons/Insert-Front Linked List Diagram.png</normaloff>icons/Insert-Front Linked List Diagram.png</iconset>
+   </property>
+   <property name="text">
+    <string>Front</string>
+   </property>
+  </action>
+  <action name="actionBack">
+   <property name="icon">
+    <iconset>
+     <normaloff>icons/Linked List Tail Insertion Diagram.png</normaloff>icons/Linked List Tail Insertion Diagram.png</iconset>
+   </property>
+   <property name="text">
+    <string>Back</string>
+   </property>
+  </action>
  </widget>
  <resources/>
  <connections/>

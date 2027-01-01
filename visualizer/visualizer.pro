@@ -24,3 +24,6 @@ else: unix:!android: target.path = /opt/$${TARGET}/bin
 SOURCES += ../linked-list/LinkedList.cpp
 HEADERS += ../linked-list/LinkedList.h
 INCLUDEPATH += ../linked-list
+
+RESOURCES += \
+    resources.qrc
