@@ -17,6 +17,7 @@ public:
     int size() const;
     bool isEmpty() const;
     bool contains(int value) const;
+    void clear();
 
 private:
     struct Node {

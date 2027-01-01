@@ -67,13 +67,7 @@ return false;
 }
 
 LinkedList::~LinkedList() {
-    Node* n = head;
-    while(head != NULL)
-    {
-        head=head->next;
-        delete n;
-        n = head;
-    }
+    clear();
 }
 
 void LinkedList::removeFront(){
@@ -151,4 +145,16 @@ bool LinkedList::insertAt(int index, int value){
     p->next = n;
     count++;
     return true;
+}
+
+void LinkedList::clear(){
+  if(head == NULL) return;
+  Node* p;
+  while(head != NULL)
+  {
+    p = head;
+    head = head->next;
+    delete p;
+  }
+  count = 0;
 }
