@@ -21,7 +21,7 @@ public:
     bool removeAt(int index);
     bool get(int index, int& out) const;
     void reverse();
-
+    void rotate(int k);
 private:
     struct Node {
         int data;

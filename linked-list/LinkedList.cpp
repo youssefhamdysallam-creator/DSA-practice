@@ -197,3 +197,25 @@ void LinkedList::reverse(){
     }
     head = prev;
 }
+
+void LinkedList::rotate(int k){
+    if(count<=1 || k < 0 ) return;
+    k = k % count;
+    if(k == 0) return;
+    Node* p = head; 
+    Node* q;
+    int c = 1;
+    while(c < k)
+    {
+        p = p->next;
+        c++;
+    }
+    q = p;
+    while(q->next != NULL)
+    {
+        q = q-> next;
+    }
+    q->next = head;
+    head = p->next;
+    p->next = NULL;
+}

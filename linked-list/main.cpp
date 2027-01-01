@@ -72,5 +72,19 @@ assert(r.get(1, v) && v == 2);
 assert(r.get(2, v) && v == 1);
 assert(r.size() == 3);
 
+LinkedList s;
+s.rotate(3);                       // empty list
+for (int i = 1; i <= 5; i++) s.insertBack(i);
+
+ v = 0;
+s.rotate(2);                       // 3->4->5->1->2
+assert(s.get(0, v) && v == 3);
+assert(s.get(4, v) && v == 2);
+s.rotate(5);                       // full turn, no change
+assert(s.get(0, v) && v == 3);
+s.rotate(8);                       // same as 3: 1->2->3->4->5
+assert(s.get(0, v) && v == 1);
+assert(s.get(4, v) && v == 5);
+assert(s.size() == 5);
 cout << "All tests passed\n";
 }
