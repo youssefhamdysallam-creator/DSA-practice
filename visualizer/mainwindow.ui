@@ -13,6 +13,12 @@
   <property name="windowTitle">
    <string>MainWindow</string>
   </property>
+  <property name="iconSize">
+   <size>
+    <width>96</width>
+    <height>96</height>
+   </size>
+  </property>
   <widget class="QWidget" name="centralwidget">
    <layout class="QGridLayout" name="gridLayout_2">
     <item row="0" column="0">
@@ -153,7 +159,22 @@
     <addaction name="actionFront"/>
     <addaction name="actionBack"/>
    </widget>
+   <widget class="QMenu" name="menuSearch">
+    <property name="title">
+     <string>Search</string>
+    </property>
+    <addaction name="actionFind"/>
+   </widget>
+   <widget class="QMenu" name="menuDelete">
+    <property name="title">
+     <string>Delete</string>
+    </property>
+    <addaction name="actionDeleteFront"/>
+    <addaction name="actionDeleteBack"/>
+   </widget>
    <addaction name="menuInsert"/>
+   <addaction name="menuSearch"/>
+   <addaction name="menuDelete"/>
   </widget>
   <widget class="QStatusBar" name="statusbar"/>
   <widget class="QToolBar" name="toolBar">
@@ -168,11 +189,14 @@
    </attribute>
    <addaction name="actionFront"/>
    <addaction name="actionBack"/>
+   <addaction name="actionFind"/>
+   <addaction name="actionDeleteFront"/>
+   <addaction name="actionDeleteBack"/>
   </widget>
   <action name="actionFront">
    <property name="icon">
-    <iconset>
-     <normaloff>icons/Insert-Front Linked List Diagram.png</normaloff>icons/Insert-Front Linked List Diagram.png</iconset>
+    <iconset resource="resources.qrc">
+     <normaloff>:/icons/Insert-Front Linked List Diagram.png</normaloff>:/icons/Insert-Front Linked List Diagram.png</iconset>
    </property>
    <property name="text">
     <string>Front</string>
@@ -180,14 +204,43 @@
   </action>
   <action name="actionBack">
    <property name="icon">
-    <iconset>
-     <normaloff>icons/Linked List Tail Insertion Diagram.png</normaloff>icons/Linked List Tail Insertion Diagram.png</iconset>
+    <iconset resource="resources.qrc">
+     <normaloff>:/icons/Linked List Tail Insertion Diagram.png</normaloff>:/icons/Linked List Tail Insertion Diagram.png</iconset>
+   </property>
+   <property name="text">
+    <string>Back</string>
+   </property>
+  </action>
+  <action name="actionFind">
+   <property name="icon">
+    <iconset resource="resources.qrc">
+     <normaloff>:/icons/Linked List Search Icon.png</normaloff>:/icons/Linked List Search Icon.png</iconset>
+   </property>
+   <property name="text">
+    <string>Find</string>
+   </property>
+  </action>
+  <action name="actionDeleteFront">
+   <property name="icon">
+    <iconset resource="resources.qrc">
+     <normaloff>:/icons/Crossed-Out Step Flow Diagram.png</normaloff>:/icons/Crossed-Out Step Flow Diagram.png</iconset>
+   </property>
+   <property name="text">
+    <string>Front</string>
+   </property>
+  </action>
+  <action name="actionDeleteBack">
+   <property name="icon">
+    <iconset resource="resources.qrc">
+     <normaloff>:/icons/Three-Step Flowchart with Step Three Crossed Out.png</normaloff>:/icons/Three-Step Flowchart with Step Three Crossed Out.png</iconset>
    </property>
    <property name="text">
     <string>Back</string>
    </property>
   </action>
  </widget>
- <resources/>
+ <resources>
+  <include location="resources.qrc"/>
+ </resources>
  <connections/>
 </ui>

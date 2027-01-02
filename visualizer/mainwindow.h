@@ -29,12 +29,18 @@ private slots:
 
     void on_backButton_clicked();
 
+    void on_actionFind_triggered();
+
+    void on_actionDeleteFront_triggered();
+
+    void on_actionDeleteBack_triggered();
+
 private:
     Ui::MainWindow *ui;
     LinkedList list;                     // new: the list the window shows
     QGraphicsScene *scene;
     void draw();
-    struct Step { int line; QString text; int current; int node; };
+    struct Step { int line; QString text; int current; int node;int prev = -1; };
     QVector<Step> steps;
     int stepIndex = 0;
     int newValue = 0;
@@ -44,5 +50,11 @@ private:
     void showExplanation(bool visible);
     bool insertingFront = false;
     void startInsertFront(int value);
+    void startSearch(int value);
+    bool deleting = false;
+    int removedValue = 0;
+    void startDeleteFront();
+    bool deletingBack = false;
+    void startDeleteBack();
 };
 #endif // MAINWINDOW_H

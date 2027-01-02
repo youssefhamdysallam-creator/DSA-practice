@@ -24,6 +24,7 @@ MainWindow::MainWindow(QWidget *parent)
             {
                 ui->toolBar->setVisible(index == 1);
             });
+    ui->menubar->setVisible(false);
     ui->toolBar->setVisible(
         ui->stackedWidgetPages->currentIndex() == 1
         );
@@ -58,6 +59,7 @@ void MainWindow::on_pushButtonCreate_clicked()
         list.insertBack(value);
 
     ui->stackedWidgetPages->setCurrentIndex(1);   // show the linked list page
+    ui->menubar->setVisible(true);
     draw();
 }
 
@@ -115,6 +117,7 @@ void MainWindow::on_actionBack_triggered()
 
 void MainWindow::startInsertBack(int value)
 {
+    deleting = false;
     insertingFront = false;
     ui->codeList->clear();          // remove the previous operation's code
     ui->codeList->addItems({
@@ -157,17 +160,81 @@ void MainWindow::startInsertBack(int value)
 void MainWindow::showStep()
 {
     const Step &s = steps[stepIndex];
-    if (s.node == 2 && list.size() == oldSize) {
-        if (insertingFront) list.insertFront(newValue);
-        else                list.insertBack(newValue);
-    }
-    // went back to before the insert, so undo it
-    if (s.node != 2 && list.size() > oldSize) {
-        if (insertingFront) list.removeFront();
-        else                list.removeBack();
+    if (deleting) {
+        bool gone = (s.node == 6 || s.node == 4);
+        if (gone && list.size() == oldSize) {
+            if (deletingBack) list.removeBack();
+            else              list.removeFront();
+        }
+        if (!gone && list.size() < oldSize) {
+            if (deletingBack) list.insertBack(removedValue);
+            else              list.insertFront(removedValue);
+        }
+    } else {
+        if (s.node == 2 && list.size() == oldSize) {
+            if (insertingFront) list.insertFront(newValue);
+            else                list.insertBack(newValue);
+        }
+        if (s.node != 2 && list.size() > oldSize) {
+            if (insertingFront) list.removeFront();
+            else                list.removeBack();
+        }
     }
     ui->backButton->setEnabled(stepIndex > 0);
     draw();
+    if (s.node == 5) {                       // temp marks the first node
+        scene->addRect(0, 0, 60, 40, QPen(Qt::red, 4));
+        scene->addText("temp")->setPos(12, 42);
+    }
+    if (s.node == 6 && !deletingBack) {                       // unlinked, not deleted yet
+        scene->addRect(0, 80, 60, 40, QPen(Qt::red, 3));
+        scene->addText(QString::number(removedValue))->setPos(18, 88);
+        scene->addText("temp")->setPos(12, 122);
+
+        // temp->next still points to the second node (or NULL)
+        int top = (list.size() == 0) ? 46 : 42;
+        QPen linkPen(Qt::red, 2);
+        scene->addLine(30, 80, 30, top, linkPen);
+        scene->addLine(25, top + 8, 30, top, linkPen);
+        scene->addLine(35, top + 8, 30, top, linkPen);
+    }
+    if (s.node == 6 && deletingBack) {       // unlinked last node
+        int x = (oldSize - 1) * 100;
+        scene->addRect(x, 80, 60, 40, QPen(Qt::red, 3));
+        scene->addText(QString::number(removedValue))->setPos(x + 18, 88);
+        scene->addText("current")->setPos(x + 5, 122);
+
+        // current->next is still nullptr
+        scene->addLine(x + 60, 100, x + 100, 100);
+        scene->addLine(x + 90, 95, x + 100, 100);
+        scene->addLine(x + 90, 105, x + 100, 100);
+        scene->addEllipse(x + 100, 75, 50, 50, QPen(Qt::red, 2, Qt::DashLine));
+        scene->addText("NULL")->setPos(x + 106, 88);
+    }
+
+    QColor green(0, 140, 70);
+
+    if (s.prev >= 0) {                  // green box around prev's node
+        int x = s.prev * 100;
+        scene->addRect(x - 5, -5, 70, 50, QPen(green, 4));
+        QGraphicsTextItem *p = scene->addText("prev", QFont("Arial", 14, QFont::Bold));
+        p->setDefaultTextColor(green);
+        p->setPos(x + 5, -38);
+    }
+
+    if (s.prev == -2) {                 // prev points to a NULL circle
+        QPen pen(green, 3);
+        scene->addEllipse(-100, -95, 50, 50, QPen(green, 3, Qt::DashLine));
+        scene->addText("NULL")->setPos(-94, -82);
+
+        QGraphicsTextItem *p = scene->addText("prev", QFont("Arial", 14, QFont::Bold));
+        p->setDefaultTextColor(green);
+        p->setPos(5, -85);
+
+        scene->addLine(2, -70, -47, -70, pen);
+        scene->addLine(-37, -76, -47, -70, pen);
+        scene->addLine(-37, -64, -47, -70, pen);
+    }
 
     if (s.current >= 0) {                          // highlight current
         int x = s.current * 100;
@@ -235,6 +302,7 @@ void MainWindow::on_actionFront_triggered()
 
 void MainWindow::startInsertFront(int value)
 {
+    deleting = false;
     ui->codeList->clear();
     ui->codeList->addItems({
         "void insertFront(int value) {",            // 0
@@ -269,5 +337,177 @@ void MainWindow::on_backButton_clicked()
 
 }
 
+void MainWindow::startSearch(int value)
+{
+    deleting = false;
+    ui->codeList->clear();
+    ui->codeList->addItems({
+        "bool contains(int value) const {",   // 0
+        "    Node* current = head;",          // 1
+        "    while (current != nullptr) {",   // 2
+        "        if (current->data == value)", // 3
+        "            return true;",           // 4
+        "        current = current->next;",   // 5
+        "    }",                              // 6
+        "    return false;",                  // 7
+        "}"});
 
+    oldSize = list.size();                    // the size stays the same
+    steps.clear();
+    steps << Step{1, "current starts at head", oldSize > 0 ? 0 : -1, 0};
+
+    bool found = false;
+    for (int i = 0; i < oldSize && !found; i++) {
+        int data = 0;
+        list.get(i, data);
+        steps << Step{2, "current is a node, so keep going", i, 0}
+              << Step{3, QString("Is %1 equal to %2?").arg(data).arg(value), i, 0};
+
+        if (data == value) {
+            found = true;
+            steps << Step{4, "Yes! Return true", i, 0};
+        } else {
+            int next = (i + 1 < oldSize) ? i + 1 : -1;   // -1 = nullptr
+            steps << Step{5, "No. Move to the next node", next, 0};
+        }
+    }
+
+    if (!found) {
+        steps << Step{2, "current is nullptr, so the loop ends", -1, 0}
+              << Step{7, "Not found. Return false", -1, 0};
+    }
+
+    stepIndex = 0;
+    showExplanation(true);
+    showStep();
+}
+
+
+void MainWindow::on_actionFind_triggered()
+{
+    bool ok = false;
+    int value = QInputDialog::getInt(this, "Search", "Value:",
+                                     0, -999, 999, 1, &ok);
+    if (ok) startSearch(value);
+}
+
+
+void MainWindow::on_actionDeleteFront_triggered()
+{
+    if (ui->stackedWidgetPages->currentIndex() != 1) return;
+    startDeleteFront();
+}
+
+void MainWindow::startDeleteFront()
+{
+    deletingBack = false;
+    ui->codeList->clear();
+    ui->codeList->addItems({
+        "bool removeFront() {",                   // 0
+        "    if (head == nullptr) return false;", // 1
+        "    Node* temp = head;",                 // 2
+        "    head = head->next;",                 // 3
+        "    delete temp;",                       // 4
+        "    count--;",                           // 5
+        "    return true;",                       // 6
+        "}"});
+
+    deleting = true;
+    oldSize = list.size();
+    list.get(0, removedValue);        // remember it, so Back can restore it
+    steps.clear();
+
+    // picture: 5 = temp marks node, 6 = unlinked, 4 = deleted
+    if (oldSize == 0) {
+        steps << Step{1, "The list is empty, so return false", -1, 0};
+    } else {
+        steps << Step{1, "Is the list empty? No", -1, 0}
+              << Step{2, "temp remembers the first node", -1, 5}
+              << Step{3, "Move head to the second node", -1, 6}
+              << Step{4, "Free the old node's memory", -1, 4}
+              << Step{5, "The list is one shorter", -1, 4}
+              << Step{6, "Done, return true", -1, 4};
+    }
+
+    stepIndex = 0;
+    showExplanation(true);
+    showStep();
+}
+
+void MainWindow::startDeleteBack()
+{
+    ui->codeList->clear();
+    ui->codeList->addItems({
+        "bool removeBack() {",                    // 0
+        "    if (head == nullptr) return false;", // 1
+        "    if (head->next == nullptr) {",       // 2
+        "        delete head;",                   // 3
+        "        head = nullptr;",                // 4
+        "        count--;",                       // 5
+        "        return true;",                   // 6
+        "    }",                                  // 7
+        "    Node* prev = nullptr;",              // 8
+        "    Node* current = head;",              // 9
+        "    while (current->next != nullptr) {", // 10
+        "        prev = current;",                // 11
+        "        current = current->next;",       // 12
+        "    }",                                  // 13
+        "    prev->next = nullptr;",              // 14
+        "    delete current;",                    // 15
+        "    count--;",                           // 16
+        "    return true;",                       // 17
+        "}"});
+
+    deleting = true;
+    deletingBack = true;
+    oldSize = list.size();
+    list.get(oldSize - 1, removedValue);
+    steps.clear();
+
+    if (oldSize == 0) {
+        steps << Step{1, "Is the list empty? Yes, so return false", -1, 0};
+        stepIndex = 0;
+        showExplanation(true);
+        showStep();
+        return;                  // nothing else happens
+    }
+
+    steps << Step{1, "Is the list empty? No, so continue", -1, 0};
+
+    if (oldSize == 1) {
+        steps << Step{2, "Is there only one node? Yes", -1, 0}
+              << Step{3, "Free the only node", -1, 4}
+              << Step{4, "head now points to nullptr", -1, 4}
+              << Step{5, "The list is now empty", -1, 4}
+              << Step{6, "Done, return true", -1, 4};
+    } else {
+        steps << Step{2, "Is there only one node? No", -1, 0}
+              << Step{8, "prev starts as nullptr", -1, 0, -2}
+              << Step{9, "current starts at head", 0, 0, -2};
+
+        for (int i = 0; i < oldSize - 1; i++) {
+            int before = (i == 0) ? -2 : i - 1;
+            steps << Step{10, "Is there a next node? Yes", i, 0, before}
+                  << Step{11, "prev moves to current", i, 0, i}
+                  << Step{12, "current moves forward", i + 1, 0, i};
+        }
+
+        int last = oldSize - 1;
+        steps << Step{10, "Is there a next node? No, stop", last, 0, last - 1}
+              << Step{14, "Unlink the last node", -1, 6, last - 1}
+              << Step{15, "Free its memory", -1, 4, last - 1}
+              << Step{16, "The list is one shorter", -1, 4}
+              << Step{17, "Done, return true", -1, 4};
+    }
+
+    stepIndex = 0;
+    showExplanation(true);
+    showStep();
+}
+
+void MainWindow::on_actionDeleteBack_triggered()
+{
+    if (ui->stackedWidgetPages->currentIndex() != 1) return;
+    startDeleteBack();
+}
 
